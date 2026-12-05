@@ -8,9 +8,9 @@ main{padding:16px 20px;max-width:1300px;margin:auto}.bar{display:flex;gap:8px;fl
 input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;background:var(--card);color:var(--tx)}
 #q{flex:1;min-width:220px}button{cursor:pointer}button.p{background:var(--pri);color:#fff;border-color:var(--pri)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chip{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:4px 12px;color:var(--mut)}
-.wrap{overflow:auto;max-height:calc(100vh - 290px);min-height:220px;background:var(--card);border:1px solid var(--ln);border-radius:8px}table{border-collapse:collapse;width:100%}
+.wrap{overflow:auto;max-height:calc(100vh - 290px);min-height:220px;background:var(--card);border:1px solid var(--ln);border-radius:8px}table{border-collapse:collapse}
 th,td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}th{background:var(--pri);color:#fff;position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--ln)}
-tbody tr{cursor:pointer}tbody tr:hover{background:rgba(31,78,120,.10)}td.w{white-space:normal;min-width:200px}
+tbody tr{cursor:pointer}tbody tr:hover{background:rgba(31,78,120,.10)}td.w{white-space:normal;min-width:160px}td.j{white-space:normal;min-width:110px;max-width:170px}
 .b{padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid var(--ln)}.s1{background:#e6f4ea;color:#17692e}.s2{background:#e3effc;color:#1b5ea8}.s0{background:#fdecea;color:#a3271b}
 dialog{border:1px solid var(--ln);border-radius:10px;padding:0;width:min(780px,96vw);background:var(--card);color:var(--tx)}
 dialog::backdrop{background:rgba(0,0,0,.45)}.dh{display:flex;justify-content:space-between;padding:12px 16px;background:var(--pri);color:#fff}
@@ -45,7 +45,7 @@ async function load(){const j=await (await fetch('/api/data')).json();D=j.record
 function render(){const q=$('q').value.toLowerCase().trim(),qd=q.replace(/\D/g,''),f=$('fs').value;
  const L=D.filter(r=>(!f||r.status===f)&&(!q||(qd.length>3&&r.nop.replace(/\D/g,'').includes(qd))||(r.nama+' '+r.alamat+' '+r.nop).toLowerCase().includes(q)));
  VIEW=L;
- $('tb').innerHTML=L.map((r,i)=>`<tr onclick="buka('${r.nop}')"><td>${i+1}</td><td>${esc(r.box)}</td><td>${esc(r.urut)}</td><td>${esc(r.nop)}</td><td class="w">${esc(r.nama)}</td><td class="w">${esc(r.alamat)}</td><td>${esc(r.luas_bumi)}</td><td>${esc(r.luas_bng)}</td><td>${esc(r.jenis)}</td><td>${esc(r.hp)}</td><td><span class="b ${cls(r.status)}">${esc(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="11">Tidak ada data.</td></tr>';
+ $('tb').innerHTML=L.map((r,i)=>`<tr onclick="buka('${r.nop}')"><td>${i+1}</td><td>${esc(r.box)}</td><td>${esc(r.urut)}</td><td>${esc(r.nop)}</td><td class="w">${esc(r.nama)}</td><td class="w">${esc(r.alamat)}</td><td>${esc(r.luas_bumi)}</td><td>${esc(r.luas_bng)}</td><td class="j">${esc(r.jenis)}</td><td>${esc(r.hp)}</td><td><span class="b ${cls(r.status)}">${esc(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="11">Tidak ada data.</td></tr>';
  $('chips').innerHTML='<span class="chip">Tampil '+L.length+' dari '+D.length+' NOP</span>'+ST.map(s=>'<span class="chip">'+s+': '+D.filter(r=>r.status===s).length+'</span>').join('')}
 const kv=a=>'<dl>'+a.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>';
 function buka(nop){cur=D.find(r=>r.nop===nop);$('dt').textContent=cur.nama+' - '+cur.nop;
